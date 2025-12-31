@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fraud Rules</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; margin: 20px; }
+    h1 { color: #333; margin-bottom: 6px; }
+    .topbar { display:flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    a.btn {
+      background:#007bff; color:#fff; padding:8px 12px; border-radius:6px; text-decoration:none;
+      font-size:14px;
+    }
+    table { border-collapse: collapse; width: 100%; margin-top: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background-color: #007BFF; color: white; }
+    tr:nth-child(even) { background: #f7f9fb; }
+    .small { font-size: 13px; color: #666; }
+    .container { max-width: 1100px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>⚙️ Fraud Detection Rules</h1>
+      <div>
+        <a class="btn" href="/">← Dashboard</a>
+      </div>
+    </div>
+
+    <p class="small">This table lists all rules stored in the <code>fraudrule</code> table.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Rule ID</th>
+          <th>Rule Name</th>
+          <th>Condition</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rules %}
+        <tr>
+          <td>{{ r.RuleID }}</td>
+          <td>{{ r.RuleName }}</td>
+          <td><code>{{ r.RuleCondition }}</code></td>
+          <td>{{ r.Description }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

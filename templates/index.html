@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Fraud Detection Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; margin: 20px; }
+    h1 { color: #333; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 40px; background: white; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    th { background-color: #007BFF; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    .section { margin-bottom: 60px; }
+  </style>
+</head>
+<body>
+  <h1>Finance Fraud Detection Dashboard</h1>
+
+  <div class="section">
+    <h2>Recent Transactions</h2>
+    <table>
+      <tr>
+        <th>ID</th><th>Account</th><th>Type</th><th>Source</th><th>Destination</th><th>Date</th><th>Method</th><th>Device</th><th>Description</th>
+      </tr>
+      {% for t in transactions %}
+      <tr>
+        <td>{{ t.TransactionID }}</td>
+        <td>{{ t.AccountID }}</td>
+        <td>{{ t.Type }}</td>
+        <td>{{ t.Source }}</td>
+        <td>{{ t.Destination }}</td>
+        <td>{{ t.Date_time }}</td>
+        <td>{{ t.Method }}</td>
+        <td>{{ t.Device }}</td>
+        <td>{{ t.Description }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Fraud Alerts</h2>
+    <table>
+      <tr>
+        <th>Alert ID</th><th>Transaction</th><th>Type</th><th>Status</th><th>Account</th><th>Date</th>
+      </tr>
+      {% for f in alerts %}
+      <tr>
+        <td>{{ f.AlertID }}</td>
+        <td>{{ f.TransactionID }}</td>
+        <td>{{ f.Type }}</td>
+        <td>{{ f.Status }}</td>
+        <td>{{ f.AccountID }}</td>
+        <td>{{ f.Date_time }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Accounts</h2>
+    <table>
+      <tr>
+        <th>ID</th><th>Type</th><th>Balance</th><th>Bank</th><th>Method</th>
+      </tr>
+      {% for a in accounts %}
+      <tr>
+        <td>{{ a.AccountID }}</td>
+        <td>{{ a.Type }}</td>
+        <td>{{ a.Balance }}</td>
+        <td>{{ a.Bank }}</td>
+        <td>{{ a.Method }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
